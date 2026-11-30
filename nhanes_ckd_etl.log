@@ -1,0 +1,68 @@
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:355] - ==================================================
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:356] - STARTING RECENT (2017-2018) NHANES CKD ETL PIPELINE
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:357] - ==================================================
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:363] - Connected to SQLite database: chronic_kidney_disease_recent.db
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: biochemistry_lab ---
+2026-11-05 13:14:52 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'biochemistry_lab' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.XPT
+2026-11-05 13:15:17 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'biochemistry_lab': 6401 rows, 41 cols in 25.46s
+2026-11-05 13:15:17 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'biochemistry_lab'
+2026-11-05 13:15:17 [WARNING] [nhanes_ckd_etl.py:279] - Table 'biochemistry_lab' is missing expected CDC columns: {'LBDSBUS'}
+2026-11-05 13:15:17 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'biochemistry_lab': Stored shape (6401, 6)
+2026-11-05 13:15:17 [INFO] [nhanes_ckd_etl.py:339] - Loading 'biochemistry_lab' (6401 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:15:18 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'biochemistry_lab' in 0.08s
+2026-11-05 13:15:18 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: urine_albumin_lab ---
+2026-11-05 13:15:18 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'urine_albumin_lab' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/ALB_CR_J.XPT
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'urine_albumin_lab': 7936 rows, 8 cols in 12.67s
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'urine_albumin_lab'
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'urine_albumin_lab': Stored shape (7936, 5)
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:339] - Loading 'urine_albumin_lab' (7936 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'urine_albumin_lab' in 0.08s
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: glycohemoglobin_lab ---
+2026-11-05 13:15:30 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'glycohemoglobin_lab' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GHB_J.XPT
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'glycohemoglobin_lab': 6401 rows, 2 cols in 2.14s
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'glycohemoglobin_lab'
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'glycohemoglobin_lab': Stored shape (6401, 2)
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:339] - Loading 'glycohemoglobin_lab' (6401 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'glycohemoglobin_lab' in 0.06s
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: body_measures ---
+2026-11-05 13:15:32 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'body_measures' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.XPT
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'body_measures': 8704 rows, 21 cols in 6.84s
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'body_measures'
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'body_measures': Stored shape (8704, 6)
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:339] - Loading 'body_measures' (8704 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'body_measures' in 0.05s
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: blood_pressure ---
+2026-11-05 13:15:39 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'blood_pressure' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.XPT
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'blood_pressure': 8704 rows, 21 cols in 4.81s
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'blood_pressure'
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'blood_pressure': Stored shape (8704, 6)
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:339] - Loading 'blood_pressure' (8704 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'blood_pressure' in 0.12s
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: demographics ---
+2026-11-05 13:15:44 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'demographics' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.XPT
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'demographics': 9254 rows, 46 cols in 44.51s
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'demographics'
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'demographics': Stored shape (9254, 9)
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:339] - Loading 'demographics' (9254 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'demographics' in 0.16s
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: kidney_conditions ---
+2026-11-05 13:16:29 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'kidney_conditions' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/KIQ_U_J.XPT
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'kidney_conditions': 5569 rows, 16 cols in 1.94s
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'kidney_conditions'
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'kidney_conditions': Stored shape (5569, 4)
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:339] - Loading 'kidney_conditions' (5569 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'kidney_conditions' in 0.16s
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:367] - --- Processing Source: diabetes_conditions ---
+2026-11-05 13:16:31 [INFO] [nhanes_ckd_etl.py:254] - Extracting 'diabetes_conditions' from: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.XPT
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:259] - Extraction successful for 'diabetes_conditions': 8897 rows, 54 cols in 4.38s
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:271] - Transforming table: 'diabetes_conditions'
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:331] - Transformation complete for 'diabetes_conditions': Stored shape (8897, 3)
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:339] - Loading 'diabetes_conditions' (8897 rows) into database 'chronic_kidney_disease_recent.db'
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:344] - Successfully loaded 'diabetes_conditions' in 0.07s
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:373] - Building B-tree indexes on respondent_id across all tables...
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:380] - Database indexing completed.
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:383] - ==================================================
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:384] - RECENT CKD ETL COMPLETED SUCCESSFULLY in 104.13s
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:385] - Database: 'chronic_kidney_disease_recent.db' | Log file: 'nhanes_ckd_etl.log'
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:386] - ==================================================
+2026-11-05 13:16:36 [INFO] [nhanes_ckd_etl.py:397] - Database connection closed.
