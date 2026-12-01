@@ -195,16 +195,17 @@ with tab_batch:
       c3.metric("Watchlist", watch_count)
       c4.metric("Routine", routine_count)
 
-      selected_tier = st.selectbox(
+      tier_options = ["High Priority", "Watchlist", "Routine"]
+      selected_tiers = st.multiselect(
           "Filter by Triage Tier",
-          options=["All", "High Priority", "Watchlist", "Routine"],
-          index=0,
+          options=tier_options,
+          default=tier_options,
       )
 
-      if selected_tier == "All":
-        filtered_df = scored_df
+      if selected_tiers:
+        filtered_df = scored_df[scored_df["triage_tier"].isin(selected_tiers)]
       else:
-        filtered_df = scored_df[scored_df["triage_tier"] == selected_tier]
+        filtered_df = scored_df.iloc[0:0]
 
       st.dataframe(filtered_df, use_container_width=True)
 
@@ -217,9 +218,9 @@ with tab_batch:
       d1, d2, d3, d4 = st.columns(4)
       with d1:
         st.download_button(
-            label="Download All (Excel)",
-            data=_to_excel_bytes(scored_df),
-            file_name="ckd_triaged_all.xlsx",
+            label="Download Filtered Selection (.xlsx)",
+            data=_to_excel_bytes(filtered_df),
+            file_name="ckd_filtered_triage.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         )
       with d2:
