@@ -1,3 +1,4 @@
+import io
 from pathlib import Path
 from typing import Any
 
@@ -182,6 +183,7 @@ with tab_batch:
       scored_df = _score_patients_df(
           cohort_df, bundle, watchlist_threshold, high_threshold
       )
+
       counts = scored_df["triage_tier"].value_counts()
       high_count = int(counts.get("High Priority", 0))
       watch_count = int(counts.get("Watchlist", 0))
@@ -192,15 +194,61 @@ with tab_batch:
       c2.metric("High Priority", high_count)
       c3.metric("Watchlist", watch_count)
       c4.metric("Routine", routine_count)
-      st.dataframe(scored_df, use_container_width=True)
 
-      csv_bytes = scored_df.to_csv(index=False).encode("utf-8")
-      st.download_button(
-          label="Download Triaged Cohort (CSV)",
-          data=csv_bytes,
-          file_name="ckd_triaged_cohort.csv",
-          mime="text/csv",
+      selected_tier = st.selectbox(
+          "Filter by Triage Tier",
+          options=["All", "High Priority", "Watchlist", "Routine"],
+          index=0,
       )
+
+      if selected_tier == "All":
+        filtered_df = scored_df
+      else:
+        filtered_df = scored_df[scored_df["triage_tier"] == selected_tier]
+
+      st.dataframe(filtered_df, use_container_width=True)
+
+      def _to_excel_bytes(df_to_export: pd.DataFrame) -> bytes:
+        buffer = io.BytesIO()
+        with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+          df_to_export.to_excel(writer, index=False, sheet_name="Triage")
+        return buffer.getvalue()
+
+      d1, d2, d3, d4 = st.columns(4)
+      with d1:
+        st.download_button(
+            label="Download All (Excel)",
+            data=_to_excel_bytes(scored_df),
+            file_name="ckd_triaged_all.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+      with d2:
+        st.download_button(
+            label="Download High Priority (.xlsx)",
+            data=_to_excel_bytes(
+                scored_df[scored_df["triage_tier"] == "High Priority"]
+            ),
+            file_name="ckd_high_priority.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+      with d3:
+        st.download_button(
+            label="Download Watchlist (.xlsx)",
+            data=_to_excel_bytes(
+                scored_df[scored_df["triage_tier"] == "Watchlist"]
+            ),
+            file_name="ckd_watchlist.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+      with d4:
+        st.download_button(
+            label="Download Routine (.xlsx)",
+            data=_to_excel_bytes(
+                scored_df[scored_df["triage_tier"] == "Routine"]
+            ),
+            file_name="ckd_routine.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
     except Exception as exc:
       st.error(f"Batch scoring error: {exc}")
 
