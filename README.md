@@ -1,4 +1,4 @@
-# Silent CKD Screener & Triage Pipeline
+# Silent CKD Screener
 
 A two-tier Chronic Kidney Disease (CKD) screening and batch EMR triage system built to identify silent or undiagnosed kidney risk early using high-recall screening thresholds (**Watchlist**) alongside confirmatory clinical review thresholds (**High Priority**).
 
