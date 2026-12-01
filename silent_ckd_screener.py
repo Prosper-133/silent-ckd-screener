@@ -182,6 +182,16 @@ with tab_batch:
       scored_df = _score_patients_df(
           cohort_df, bundle, watchlist_threshold, high_threshold
       )
+      counts = scored_df["triage_tier"].value_counts()
+      high_count = int(counts.get("High Priority", 0))
+      watch_count = int(counts.get("Watchlist", 0))
+      routine_count = int(counts.get("Routine", 0))
+
+      c1, c2, c3, c4 = st.columns(4)
+      c1.metric("Total Patients", len(scored_df))
+      c2.metric("High Priority", high_count)
+      c3.metric("Watchlist", watch_count)
+      c4.metric("Routine", routine_count)
       st.dataframe(scored_df, use_container_width=True)
 
       csv_bytes = scored_df.to_csv(index=False).encode("utf-8")
