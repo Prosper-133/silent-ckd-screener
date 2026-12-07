@@ -127,7 +127,7 @@ The link to the Silent CKD screener is below:
 4. Select one or more tiers in the multi-select filter to inspect matching records in the table.
 5. Download Excel workbooks (`.xlsx`) for your current filtered selection or individually for **High Priority**, **Watchlist**, and **Routine**.
 
-🚀 Future Plans
+## 🚀 Future Plans
 - **SHAP Explainability:** Add SHAP explanations so clinicians can see which clinical features drove each patient's or subgroup's risk prediction.
 
 - **2021–2023 Cohort Evaluation:** Evaluate the model on a 20% holdout split from the NHANES 2021–2023 cycle to test generalization on newer data.
