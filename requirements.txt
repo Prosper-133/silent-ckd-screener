@@ -6,4 +6,4 @@ plotly
 scikit-learn
 streamlit
 pillow
-kaleido
+kaleido==0.2.1
