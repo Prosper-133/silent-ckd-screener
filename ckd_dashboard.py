@@ -1255,6 +1255,19 @@ st.markdown("---")
 st.markdown(
     "### 🔬 Silent Risk Profile: Undiagnosed CKD vs. Aware CKD & Healthy Controls"
 )
+st.markdown(
+    """
+    Many individuals in the early or intermediate stages of chronic kidney disease
+    have no outward symptoms and have never been told by a healthcare provider that
+    their kidneys are affected. Comparing **Undiagnosed CKD (Silent)** against
+    **Diagnosed CKD (Aware)** and **No CKD (Healthy Controls)** highlights how
+    hidden cases already carry elevated cardiometabolic and renal risk markers
+    such as higher blood pressure, glycemic load (HbA1c), and serum uric acid.
+    Because routine primary care visits already capture several of these vitals
+    and labs, recognizing silent risk early creates a practical window for
+    screening, confirmatory testing, and timely kidney protection.
+    """
+)
 st.caption(
     "Key Takeaway: People with hidden (undiagnosed) CKD already show elevated"
     " blood pressure, blood sugar, and uric acid similar to diagnosed"
@@ -1302,7 +1315,7 @@ if "told_failing_kidneys" in df.columns:
           labels={"awareness_group": "Group", col_name: col_label},
           color_discrete_map={
               "No CKD (Healthy Controls)": "#10B981",
-              "Undiagnosed CKD (Silent)": "#F59E0B",
+              "Undiagnosed CKD (Silent)": "#EF4444",
               "Diagnosed CKD (Aware)": "#0077FF",
           },
       )
@@ -1336,7 +1349,8 @@ if "told_failing_kidneys" in df.columns:
             hole=0.45,
             color="Group",
             color_discrete_map={
-                "Undiagnosed CKD (Silent)": "#F59E0B",
+                "No CKD (Healthy Controls)": "#10B981",
+                "Undiagnosed CKD (Silent)": "#EF4444",
                 "Diagnosed CKD (Aware)": "#0077FF",
             },
         )
