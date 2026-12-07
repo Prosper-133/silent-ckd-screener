@@ -3,7 +3,7 @@ numpy
 openpyxl
 pandas
 plotly
-scikit-learn
+scikit-learn==1.7.2
 streamlit
 pillow
 kaleido==0.2.1
