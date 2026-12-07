@@ -169,7 +169,7 @@ with st.expander(
 1. **Set Triage Thresholds (Sidebar):** Adjust the **Watchlist** and **High Priority** probability cutoffs if needed to fit your clinic's screening sensitivity and follow-up capacity.
 2. **Batch EMR Triage:** Upload a CSV or Excel cohort file to score multiple patients at once, filter by triage tier (**High Priority**, **Watchlist**, **Routine**), and download Excel lists for follow-up.
 3. **Single Patient Quick Check:** Enter an individual patient's clinical and demographic fields and click **Compute CKD Screening Risk** to view their estimated risk probability and triage tier.
-4. **Apply Clinical Judgment:** Use risk scores and triage tiers to prioritize screening and follow-up—confirm kidney function and albuminuria with standard lab tests and clinical evaluation before making a diagnosis.
+4. **Apply Clinical Judgment:** Use risk scores and triage tiers to prioritize screening and follow-up. Confirm kidney function and albuminuria with standard lab tests and clinical evaluation before making a diagnosis.
 """)
 
 tab_batch, tab_single = st.tabs(
