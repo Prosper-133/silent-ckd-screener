@@ -178,17 +178,16 @@ def load_data(path: str | None = None) -> pd.DataFrame:
   )
   df = pd.read_excel(data_path)
 
-  # Resolve KDIGO G-Stages, keeping Stage 4 (G4) and Stage 5 (G5) separate
   if "kdigo_g_stage" in df.columns:
     stage_map = {
-        "G1": "Stage 1 (G1)",
-        "G2": "Stage 2 (G2)",
-        "G3a": "Stage 3 (G3a/G3b)",
-        "G3b": "Stage 3 (G3a/G3b)",
-        "G4": "Stage 4 (G4)",
-        "G5": "Stage 5 (G5)",
+        "G1": "CKD Stage 1",
+        "G2": "CKD Stage 2",
+        "G3a": "CKD Stage 3",
+        "G3b": "CKD Stage 3",
+        "G4": "CKD Stage 4",
+        "G5": "CKD Stage 5",
     }
-    df["ckd_stage_group"] = df["kdigo_g_stage"].map(stage_map).fillna("Stage 1 (G1)")
+    df["ckd_stage_group"] = df["kdigo_g_stage"].map(stage_map).fillna("CKD Stage 1")
   elif "egfr_2021" in df.columns:
     conds = [
         df["egfr_2021"] >= 90,
@@ -198,15 +197,15 @@ def load_data(path: str | None = None) -> pd.DataFrame:
         df["egfr_2021"] < 15,
     ]
     choices = [
-        "Stage 1 (G1)",
-        "Stage 2 (G2)",
-        "Stage 3 (G3a/G3b)",
-        "Stage 4 (G4)",
-        "Stage 5 (G5)",
+        "CKD Stage 1",
+        "CKD Stage 2",
+        "CKD Stage 3",
+        "CKD Stage 4",
+        "CKD Stage 5",
     ]
-    df["ckd_stage_group"] = np.select(conds, choices, default="Stage 1 (G1)")
+    df["ckd_stage_group"] = np.select(conds, choices, default="CKD Stage 1")
   else:
-    df["ckd_stage_group"] = "Stage 1 (G1)"
+    df["ckd_stage_group"] = "CKD Stage 1"
 
   df["ckd_stage_label"] = np.where(
       df["ckd_status"] == "CKD", df["ckd_stage_group"], "Normal (No Damage)"
@@ -253,7 +252,9 @@ def load_data(path: str | None = None) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # 3. STAGE PATHOLOGY METADATA & FULL-ORGAN .JPG IMAGE RENDERER
 # ---------------------------------------------------------------------------
-def resolve_stage_image(filename: str) -> str | None:
+def resolve_stage_image(filename: str | None) -> str | None:
+  if not filename:
+    return None
   primary = IMG_DIR / filename
   if primary.exists():
     return str(primary)
@@ -289,17 +290,6 @@ def render_full_width_kidney_image(img_path: str, height_px: int = 385) -> None:
 
 
 STAGE_METADATA = {
-    "Overall CKD Patients": {
-        "title": "Overall CKD: All Confirmed CKD Stages (G1–G5)",
-        "egfr": "eGFR < 60 or uACR ≥ 30 mg/g (All CKD Stages)",
-        "badge": "#0077FF",
-        "file": "kidney_stage3.jpg",
-        "pathology": (
-            "Combined cohort of all lab-confirmed CKD respondents across Stages"
-            " 1–5, capturing early albuminuria and reduced glomerular"
-            " filtration."
-        ),
-    },
     "Normal (No Damage)": {
         "title": "Normal: Healthy Kidney Anatomy",
         "egfr": "eGFR ≥ 90 mL/min/1.73m² & uACR < 30 mg/g",
@@ -310,8 +300,19 @@ STAGE_METADATA = {
             " natural vessels and no scarring or cortical thinning."
         ),
     },
-    "Stage 1 (G1)": {
-        "title": "Stage 1: Kidney Damage with Normal GFR",
+    "All CKD Stages": {
+        "title": "All CKD Stages: All Confirmed CKD Stages (G1–G5)",
+        "egfr": "eGFR < 60 or uACR ≥ 30 mg/g (All CKD Stages)",
+        "badge": "#0077FF",
+        "file": None,
+        "pathology": (
+            "Combined cohort of all lab-confirmed CKD respondents across Stages"
+            " 1–5, capturing early albuminuria and reduced glomerular"
+            " filtration."
+        ),
+    },
+    "CKD Stage 1": {
+        "title": "CKD Stage 1: Kidney Damage with Normal GFR",
         "egfr": "eGFR ≥ 90 mL/min/1.73m² + uACR ≥ 30 mg/g",
         "badge": "#10B981",
         "file": "kidney_stage1.jpg",
@@ -321,8 +322,8 @@ STAGE_METADATA = {
             " gross anatomy looks nearly normal."
         ),
     },
-    "Stage 2 (G2)": {
-        "title": "Stage 2: Mild Reduction in Function",
+    "CKD Stage 2": {
+        "title": "CKD Stage 2: Mild Reduction in Function",
         "egfr": "eGFR 60–89 mL/min/1.73m² + uACR ≥ 30 mg/g",
         "badge": "#0077FF",
         "file": "kidney_stage2.jpg",
@@ -332,8 +333,8 @@ STAGE_METADATA = {
             " scarring or shrinkage develops."
         ),
     },
-    "Stage 3 (G3a/G3b)": {
-        "title": "Stage 3: Moderate Loss of Function",
+    "CKD Stage 3": {
+        "title": "CKD Stage 3: Moderate Loss of Function",
         "egfr": "eGFR 30–59 mL/min/1.73m² (Any uACR)",
         "badge": "#F59E0B",
         "file": "kidney_stage3.jpg",
@@ -342,8 +343,8 @@ STAGE_METADATA = {
             " with moderate fibrous scarring streaks on dissection."
         ),
     },
-    "Stage 4 (G4)": {
-        "title": "Stage 4: Severe Loss of Function",
+    "CKD Stage 4": {
+        "title": "CKD Stage 4: Severe Loss of Function",
         "egfr": "eGFR 15–29 mL/min/1.73m² (Any uACR)",
         "badge": "#EF4444",
         "file": "kidney_stage4.jpg",
@@ -352,8 +353,8 @@ STAGE_METADATA = {
             " granular scarring, pale fibrous cortex, and distorted pyramids."
         ),
     },
-    "Stage 5 (G5)": {
-        "title": "Stage 5: Kidney Failure (End-Stage)",
+    "CKD Stage 5": {
+        "title": "CKD Stage 5: Kidney Failure (End-Stage)",
         "egfr": "eGFR < 15 mL/min/1.73m² (Any uACR)",
         "badge": "#9F1239",
         "file": "kidney_stage5.jpg",
@@ -482,6 +483,9 @@ def build_binary_risk_comparison(
         })
 
   plot_df = pd.DataFrame(records)
+  if plot_df.empty:
+    return go.Figure()
+
   yes_color = "#10B981" if healthy_mode else "#0077FF"
   x_label = "Healthy Share (%)" if healthy_mode else "CKD Prevalence (%)"
 
@@ -570,8 +574,10 @@ def build_prevalence_sheet_png(
     spec_dict: dict,
     img_path_str: str | None,
     charts: list[tuple[str, go.Figure]],
+    kpi_cards: list[dict] | None = None,
+    show_image: bool = True,
 ) -> tuple[bytes, bool]:
-  """Compose kidney visual + pathology note + prevalence charts into a slide-ready PNG."""
+  """Compose top KPI strip + 3-column layout (charts left, kidney center, charts right)."""
   canvas_w, canvas_h = 1920, 1080
   bg_main = (248, 250, 252)
   card_bg = (255, 255, 255)
@@ -582,70 +588,152 @@ def build_prevalence_sheet_png(
   sheet = Image.new("RGB", (canvas_w, canvas_h), bg_main)
   draw = ImageDraw.Draw(sheet)
 
-  font_title = _load_pil_font(28, bold=True)
-  font_sub = _load_pil_font(16, bold=False)
-  font_card_title = _load_pil_font(18, bold=True)
+  font_title = _load_pil_font(26, bold=True)
+  font_sub = _load_pil_font(15, bold=False)
+  font_card_title = _load_pil_font(17, bold=True)
+  font_kpi_lbl = _load_pil_font(13, bold=True)
+  font_kpi_val = _load_pil_font(28, bold=True)
+  font_kpi_sub = _load_pil_font(13, bold=False)
   font_body = _load_pil_font(15, bold=False)
 
-  # Header strip
+  # 1. Header strip
   draw.text(
-      (32, 18),
+      (28, 14),
       f"Silent CKD Clinical Explorer — {stage_name}",
       fill=text_dark,
       font=font_title,
   )
   draw.text(
-      (32, 52),
+      (28, 46),
       f"{spec_dict['title']}  |  {spec_dict['egfr']}",
       fill=text_muted,
       font=font_sub,
   )
 
-  # Left panel: Kidney image + Pathology note
-  left_x, left_y, left_w, left_h = 32, 86, 560, 960
+  # 2. Top KPI / Unawareness Strip
+  kpi_y = 74
+  kpi_h = 92
+  cards = kpi_cards or []
+  if cards:
+    gap = 14
+    total_w = canvas_w - 56
+    card_w = (total_w - gap * (len(cards) - 1)) // len(cards)
+    for i, k in enumerate(cards):
+      kx = 28 + i * (card_w + gap)
+      accent = tuple(
+          int(k.get("accent_rgb", (0, 119, 255))[c]) for c in range(3)
+      )
+      draw.rectangle(
+          [kx, kpi_y, kx + card_w, kpi_y + kpi_h],
+          fill=card_bg,
+          outline=border_col,
+          width=2,
+      )
+      draw.rectangle([kx, kpi_y, kx + 6, kpi_y + kpi_h], fill=accent)
+      draw.text(
+          (kx + 16, kpi_y + 8),
+          str(k.get("label", "")),
+          fill=text_muted,
+          font=font_kpi_lbl,
+      )
+      draw.text(
+          (kx + 16, kpi_y + 28),
+          str(k.get("value", "")),
+          fill=text_dark,
+          font=font_kpi_val,
+      )
+      draw.text(
+          (kx + 16, kpi_y + 66),
+          str(k.get("sub", "")),
+          fill=accent,
+          font=font_kpi_sub,
+      )
+    body_y = kpi_y + kpi_h + 14
+  else:
+    body_y = 84
+
+  # 3. Three-column body: Left (2 charts) | Center (Kidney + Pathology or Summary) | Right (2 charts)
+  body_h = canvas_h - body_y - 24
+  col_gap = 16
+  usable_w = canvas_w - 56 - 2 * col_gap
+  left_w = int(usable_w * 0.34)
+  center_w = int(usable_w * 0.30)
+  right_w = usable_w - left_w - center_w
+
+  left_x = 28
+  center_x = left_x + left_w + col_gap
+  right_x = center_x + center_w + col_gap
+  chart_card_h = (body_h - 14) // 2
+
+  kaleido_available = True
+
+  def _draw_chart_card(
+      cx: int, cy: int, cw: int, ch: int, title: str, fig: go.Figure
+  ) -> None:
+    nonlocal kaleido_available
+    draw.rectangle(
+        [cx, cy, cx + cw, cy + ch],
+        fill=card_bg,
+        outline=border_col,
+        width=2,
+    )
+    draw.text((cx + 14, cy + 10), title, fill=text_dark, font=font_card_title)
+
+    box_w = cw - 24
+    box_h = ch - 44
+    if kaleido_available:
+      try:
+        export_fig = go.Figure(fig)
+        export_fig.update_layout(
+            width=box_w,
+            height=box_h,
+            margin=dict(l=115, r=36, t=12, b=28),
+        )
+        png_bytes = export_fig.to_image(format="png", scale=1.5)
+        with Image.open(io.BytesIO(png_bytes)) as c_img:
+          fitted = _fit_image_into_box(c_img, box_w, box_h, card_bg)
+        sheet.paste(fitted, (cx + 12, cy + 36))
+      except Exception:
+        kaleido_available = False
+
+    if not kaleido_available:
+      draw.text(
+          (cx + 16, cy + 50),
+          "Install 'kaleido==0.2.1' to embed chart graphics in PNG export.",
+          fill=text_muted,
+          font=font_body,
+      )
+
+  # Left column charts (indices 0 and 1)
+  if len(charts) > 0:
+    _draw_chart_card(
+        left_x, body_y, left_w, chart_card_h, charts[0][0], charts[0][1]
+    )
+  if len(charts) > 1:
+    _draw_chart_card(
+        left_x,
+        body_y + chart_card_h + 14,
+        left_w,
+        chart_card_h,
+        charts[1][0],
+        charts[1][1],
+    )
+
+  # Center column
   draw.rectangle(
-      [left_x, left_y, left_x + left_w, left_y + left_h],
+      [center_x, body_y, center_x + center_w, body_y + body_h],
       fill=card_bg,
       outline=border_col,
       width=2,
   )
-  draw.text(
-      (left_x + 16, left_y + 14),
-      "Kidney Anatomy & Pathology",
-      fill=text_dark,
-      font=font_card_title,
-  )
 
-  img_box_h = 560
-  img_box_w = left_w - 32
-  if img_path_str and Path(img_path_str).exists():
-    with Image.open(img_path_str) as raw_img:
-      kidney_box = _fit_image_into_box(
-          raw_img, img_box_w, img_box_h, (35, 116, 171)
-      )
-  else:
-    kidney_box = Image.new("RGB", (img_box_w, img_box_h), (226, 232, 240))
-    k_draw = ImageDraw.Draw(kidney_box)
-    k_draw.text(
-        (24, 24),
-        "Kidney image unavailable",
-        fill=text_muted,
-        font=font_body,
-    )
-  sheet.paste(kidney_box, (left_x + 16, left_y + 46))
-
-  # Pathology note text below image inside left panel
-  note_y = left_y + 46 + img_box_h + 18
-  draw.text(
-      (left_x + 16, note_y), "Pathology Note:", fill=text_dark, font=font_body
-  )
   words = spec_dict["pathology"].split()
   lines: list[str] = []
   current_line = ""
-  max_chars_per_line = 58
+  max_chars = max(32, (center_w - 36) // 9)
   for word in words:
     test_line = f"{current_line} {word}".strip()
-    if len(test_line) <= max_chars_per_line:
+    if len(test_line) <= max_chars:
       current_line = test_line
     else:
       lines.append(current_line)
@@ -653,61 +741,62 @@ def build_prevalence_sheet_png(
   if current_line:
     lines.append(current_line)
 
-  line_y = note_y + 24
-  for ln in lines[:8]:
-    draw.text((left_x + 16, line_y), ln, fill=text_dark, font=font_body)
-    line_y += 22
-
-  # Right 2x2 grid: 4 prevalence charts
-  grid_x0 = left_x + left_w + 20
-  grid_w = canvas_w - grid_x0 - 32
-  cell_w = (grid_w - 16) // 2
-  cell_h = (left_h - 16) // 2
-
-  kaleido_available = True
-  for idx, (chart_title, fig) in enumerate(charts[:4]):
-    r_idx = idx // 2
-    c_idx = idx % 2
-    cx = grid_x0 + c_idx * (cell_w + 16)
-    cy = left_y + r_idx * (cell_h + 16)
-
-    draw.rectangle(
-        [cx, cy, cx + cell_w, cy + cell_h],
-        fill=card_bg,
-        outline=border_col,
-        width=2,
-    )
+  if show_image:
     draw.text(
-        (cx + 14, cy + 10), chart_title, fill=text_dark, font=font_card_title
+        (center_x + 14, body_y + 10),
+        "Kidney Anatomy & Pathology",
+        fill=text_dark,
+        font=font_card_title,
     )
-
-    chart_box_w = cell_w - 28
-    chart_box_h = cell_h - 48
-    if kaleido_available:
-      try:
-        export_fig = go.Figure(fig)
-        export_fig.update_layout(
-            width=chart_box_w,
-            height=chart_box_h,
-            margin=dict(l=12, r=28, t=12, b=24),
+    img_box_w = center_w - 28
+    img_box_h = int(body_h * 0.58)
+    if img_path_str and Path(img_path_str).exists():
+      with Image.open(img_path_str) as raw_img:
+        kidney_box = _fit_image_into_box(
+            raw_img, img_box_w, img_box_h, (35, 116, 171)
         )
-        png_bytes = export_fig.to_image(format="png", scale=1.5)
-        with Image.open(io.BytesIO(png_bytes)) as c_img:
-          fitted_chart = _fit_image_into_box(
-              c_img, chart_box_w, chart_box_h, card_bg
-          )
-        sheet.paste(fitted_chart, (cx + 14, cy + 38))
-      except Exception:
-        kaleido_available = False
-
-    if not kaleido_available:
-      fb_draw = ImageDraw.Draw(sheet)
-      fb_draw.text(
-          (cx + 18, cy + 54),
-          "Install 'kaleido' to embed high-res chart graphics in PNG export.",
-          fill=text_muted,
-          font=font_body,
+    else:
+      kidney_box = Image.new("RGB", (img_box_w, img_box_h), (226, 232, 240))
+      k_draw = ImageDraw.Draw(kidney_box)
+      k_draw.text(
+          (20, 20), "Kidney image unavailable", fill=text_muted, font=font_body
       )
+    sheet.paste(kidney_box, (center_x + 14, body_y + 38))
+
+    note_y = body_y + 38 + img_box_h + 14
+    draw.text(
+        (center_x + 14, note_y), "Pathology Note:", fill=text_dark, font=font_body
+    )
+    ly = note_y + 22
+    for ln in lines[:8]:
+      draw.text((center_x + 14, ly), ln, fill=text_dark, font=font_body)
+      ly += 21
+  else:
+    draw.text(
+        (center_x + 14, body_y + 10),
+        "All CKD Stages Summary",
+        fill=text_dark,
+        font=font_card_title,
+    )
+    ly = body_y + 48
+    for ln in lines[:10]:
+      draw.text((center_x + 14, ly), ln, fill=text_dark, font=font_body)
+      ly += 22
+
+  # Right column charts (indices 2 and 3)
+  if len(charts) > 2:
+    _draw_chart_card(
+        right_x, body_y, right_w, chart_card_h, charts[2][0], charts[2][1]
+    )
+  if len(charts) > 3:
+    _draw_chart_card(
+        right_x,
+        body_y + chart_card_h + 14,
+        right_w,
+        chart_card_h,
+        charts[3][0],
+        charts[3][1],
+    )
 
   out_buf = io.BytesIO()
   sheet.save(out_buf, format="PNG", optimize=True)
@@ -738,13 +827,13 @@ with nav_col:
       unsafe_allow_html=True,
   )
   stage_options = [
-      "Overall CKD Patients",
       "Normal (No Damage)",
-      "Stage 1 (G1)",
-      "Stage 2 (G2)",
-      "Stage 3 (G3a/G3b)",
-      "Stage 4 (G4)",
-      "Stage 5 (G5)",
+      "All CKD Stages",
+      "CKD Stage 1",
+      "CKD Stage 2",
+      "CKD Stage 3",
+      "CKD Stage 4",
+      "CKD Stage 5",
   ]
   selected_stage = st.radio(
       "CKD Stage",
@@ -754,11 +843,11 @@ with nav_col:
   )
 
 is_healthy_view = selected_stage == "Normal (No Damage)"
-is_overall_ckd_view = selected_stage == "Overall CKD Patients"
+is_all_ckd_view = selected_stage == "All CKD Stages"
 
 if is_healthy_view:
   filtered_df = df[df["ckd_status"] == "No CKD"].copy()
-elif is_overall_ckd_view:
+elif is_all_ckd_view:
   filtered_df = df.copy()
 else:
   filtered_df = df[
@@ -829,14 +918,14 @@ if is_healthy_view:
         unsafe_allow_html=True,
     )
 else:
-  if is_overall_ckd_view:
+  if is_all_ckd_view:
     stage_df = df[df["ckd_status"] == "CKD"]
     stage_n = len(stage_df)
     stage_share_of_ckd = 100.0 if total_ckd_lab > 0 else 0.0
     stage_share_of_cohort = (
         (stage_n / total_adults * 100) if total_adults > 0 else 0.0
     )
-    kpi1_title = "Overall CKD Respondents (Lab)"
+    kpi1_title = "All CKD Stages Respondents (Lab)"
     kpi1_sub = f"100.0% of CKD cases ({stage_share_of_cohort:.1f}% of {total_adults:,} adults)"
   else:
     stage_df = df[df["ckd_stage_label"] == selected_stage]
@@ -894,11 +983,11 @@ with guide_col:
             """,
         unsafe_allow_html=True,
     )
-  elif is_overall_ckd_view:
+  elif is_all_ckd_view:
     st.markdown(
         """
             <div class="plain-guide">
-                <strong>💡 How to read Overall CKD charts:</strong> Each bar shows <strong>how common lab-confirmed CKD (Stages G1–G5 combined) is within that group</strong> compared to healthy adults. <strong>Longer blue bars = higher CKD prevalence</strong> in that group.
+                <strong>💡 How to read All CKD Stages charts:</strong> Each bar shows <strong>how common lab-confirmed CKD (Stages 1–5 combined) is within that group</strong> compared to healthy adults. <strong>Longer blue bars = higher CKD prevalence</strong> in that group.
             </div>
             """,
         unsafe_allow_html=True,
@@ -918,9 +1007,9 @@ with help_col:
     st.markdown(
         """
 - **How CKD Stages Are Defined:** CKD is identified using both **blood filtration rate (eGFR)** and **urine protein leakage (uACR ≥ 30 mg/g)**. Stages 1 and 2 have normal/mildly reduced eGFR but confirmed kidney damage via elevated uACR; Stages 3–5 reflect moderate-to-severe drops in eGFR.
-- **Overall CKD View (Blue):** Groups all lab-confirmed CKD adults (Stages G1–G5) together so you can see total CKD burden and undiagnosed share across the cohort.
+- **All CKD Stages View (Blue):** Groups all lab-confirmed CKD adults (Stages 1–5) together so you can see total CKD burden and undiagnosed share across the cohort.
 - **Normal View (Green):** Shows healthy adults with normal filtration (`eGFR ≥ 60`) and no protein leakage (`uACR < 30 mg/g`).
-- **Stage 1–5 Views (Blue):** Compares adults in that CKD stage against healthy adults.
+- **CKD Stage 1–5 Views (Blue):** Compares adults in that CKD stage against healthy adults.
 - **Yes vs. No Bars:** In *Clinical Risk Factors*, compare the **Blue (Yes)** bar against the **Gray (No)** bar. A bigger gap means stronger risk.
 - **Why "% Undiagnosed" Matters:** Many people with early CKD feel completely fine and do not know their kidneys are affected until routine vitals or lab tests catch it.
             """
@@ -955,7 +1044,7 @@ with col_left:
     )
     st.plotly_chart(
         fig_demo,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
     )
 
@@ -985,7 +1074,7 @@ with col_left:
     )
     st.plotly_chart(
         fig_hc,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
     )
 
@@ -1008,7 +1097,7 @@ with col_right:
         healthy_mode=is_healthy_view,
     )
     st.plotly_chart(
-        fig_rf, use_container_width=True, config={"displayModeBar": False}
+        fig_rf, width="stretch", config={"displayModeBar": False}
     )
 
   with st.container(border=True):
@@ -1043,11 +1132,11 @@ with col_right:
     )
     st.plotly_chart(
         fig_lab,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
     )
 
-# CENTER COLUMN: Full-Organ Anatomical Kidney Image + Pathology Note + Slide PNG Download
+# CENTER COLUMN: Full-Organ Anatomical Kidney Image (hidden for All CKD Stages) + Pathology Note + Slide PNG Download
 with col_center:
   with st.container(border=True):
     spec = STAGE_METADATA[selected_stage]
@@ -1065,22 +1154,25 @@ with col_center:
         unsafe_allow_html=True,
     )
 
-    img_path = resolve_stage_image(spec["file"])
-    if img_path:
-      render_full_width_kidney_image(img_path, height_px=385)
-    else:
-      st.warning(f"Image not found at `{IMG_DIR / spec['file']}`")
-      uploaded_img = st.file_uploader(
-          f"Upload image for {selected_stage}",
-          type=["jpg", "jpeg", "png", "webp"],
-          key=f"uploader_{selected_stage}",
-          label_visibility="collapsed",
-      )
-      if uploaded_img is not None:
-        IMG_DIR.mkdir(parents=True, exist_ok=True)
-        with open(IMG_DIR / spec["file"], "wb") as f:
-          f.write(uploaded_img.getbuffer())
-        st.rerun()
+    show_center_image = not is_all_ckd_view
+    img_path = resolve_stage_image(spec["file"]) if show_center_image else None
+
+    if show_center_image:
+      if img_path:
+        render_full_width_kidney_image(img_path, height_px=385)
+      else:
+        st.warning(f"Image not found at `{IMG_DIR / spec['file']}`")
+        uploaded_img = st.file_uploader(
+            f"Upload image for {selected_stage}",
+            type=["jpg", "jpeg", "png", "webp"],
+            key=f"uploader_{selected_stage}",
+            label_visibility="collapsed",
+        )
+        if uploaded_img is not None:
+          IMG_DIR.mkdir(parents=True, exist_ok=True)
+          with open(IMG_DIR / spec["file"], "wb") as f:
+            f.write(uploaded_img.getbuffer())
+          st.rerun()
 
     st.markdown(
         f"""
@@ -1090,6 +1182,37 @@ with col_center:
             """,
         unsafe_allow_html=True,
     )
+
+    if is_healthy_view:
+      slide_kpis = [
+          {
+              "label": "HEALTHY RESPONDENTS (NO CKD)",
+              "value": f"{total_healthy:,}",
+              "sub": f"{healthy_pct:.1f}% of cohort ({total_adults:,} total adults)",
+              "accent_rgb": (16, 185, 129),
+          },
+          {
+              "label": "NORMAL BASELINES (BP / HBA1C / URIC ACID)",
+              "value": f"{normal_bp_pct:.1f}% / {normal_hba1c_pct:.1f}% / {normal_ua_pct:.1f}%",
+              "sub": "Healthy reference share across key labs",
+              "accent_rgb": (5, 150, 105),
+          },
+      ]
+    else:
+      slide_kpis = [
+          {
+              "label": kpi1_title.upper(),
+              "value": f"{stage_n:,}",
+              "sub": kpi1_sub,
+              "accent_rgb": (0, 119, 255),
+          },
+          {
+              "label": f"% UNDIAGNOSED IN {selected_stage.upper()}",
+              "value": f"{stage_undiagnosed_pct:.1f}%",
+              "sub": f"{stage_undiagnosed_n:,} of {stage_n:,} unaware of kidney disease",
+              "accent_rgb": (239, 68, 68),
+          },
+      ]
 
     sheet_png_bytes, kaleido_ok = build_prevalence_sheet_png(
         stage_name=selected_stage,
@@ -1101,6 +1224,8 @@ with col_center:
             (f"{metric_prefix} • Clinical Risk Factors", fig_rf),
             (f"{metric_prefix} • {lab_var}", fig_lab),
         ],
+        kpi_cards=slide_kpis,
+        show_image=show_center_image,
     )
     safe_slug = (
         selected_stage.lower()
@@ -1114,12 +1239,12 @@ with col_center:
         data=sheet_png_bytes,
         file_name=f"ckd_slide_{safe_slug}.png",
         mime="image/png",
-        use_container_width=True,
+        width="stretch",
     )
     if not kaleido_ok:
       st.caption(
-          "Tip: Install `kaleido` (`pip install kaleido`) so chart bars render"
-          " inside the exported PNG slide."
+          "Tip: Install `kaleido==0.2.1` so chart bars render inside the"
+          " exported PNG slide."
       )
 
 
@@ -1188,7 +1313,7 @@ if "told_failing_kidneys" in df.columns:
           plot_bgcolor="white",
           paper_bgcolor="white",
       )
-      st.plotly_chart(fig_box, use_container_width=True)
+      st.plotly_chart(fig_box, width="stretch")
 
   with prof_right:
     with st.container(border=True):
@@ -1220,5 +1345,5 @@ if "told_failing_kidneys" in df.columns:
             margin=dict(l=6, r=6, t=10, b=10),
             legend=dict(orientation="h", y=-0.15),
         )
-        st.plotly_chart(fig_donut, use_container_width=True)
-        st.dataframe(aware_counts, use_container_width=True, hide_index=True)
+        st.plotly_chart(fig_donut, width="stretch")
+        st.dataframe(aware_counts, width="stretch", hide_index=True)
