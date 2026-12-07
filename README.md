@@ -1,80 +1,82 @@
-# 🩺 Silent Chronic Kidney Disease (CKD) Clinical Explorer
+🩺 Silent Chronic Kidney Disease (CKD) Clinical Explorer
 
-<img width="1920" height="1080" alt="ckd_slide_ckd_stage_2" src="https://github.com/user-attachments/assets/eef7fdb3-6992-476c-a54d-b32163e24852" />
+<img width="1920" height="1080" alt="ckd_slide_ckd_stage_2" src="https://github.com/user-attachments/assets/c3cdeb1d-39e6-4f4c-bee5-94413e26d1ef" />
 
 
-Early-stage Chronic Kidney Disease (CKD) is often silent. Many people living with reduced kidney function or albuminuria feel fine and do not know their kidneys are affected until a routine checkup or lab test flags an issue. Because primary care and hospital visits already collect key vitals, lab markers, and clinical risk factors, screening patient records early helps clinicians spot high-risk cases sooner and order confirmatory tests like eGFR and urine albumin-to-creatinine ratio (uACR).
-
-This project combines a data preparation and machine learning workflow with an interactive Streamlit dashboard (`ckd_dashboard.py`) built around NHANES adult data to explore CKD stages, clinical risk factors, silent/undiagnosed CKD profiles, and healthy baseline patterns.
+Early-stage Chronic Kidney Disease (CKD) is often silent. Most people with early kidney damage feel completely normal and don't realize their kidneys are affected until routine checkups or lab tests uncover it. Because everyday primary care and hospital visits already capture key vitals, lab markers, and risk factors, spotting silent CKD early gives clinicians a practical window to order confirmatory eGFR and uACR tests and protect kidney function.
 
 ---
 
-## 📌 Cohort & Screening Insights
+## 📥 Data Collection
 
-Across the data preparation, feature engineering, and modeling pipeline:
-
-* **Data Cleaning & Cohort Size:** Started with 5,265 merged NHANES records across 32 columns, removed 88 rows containing legacy SAS numeric underflow artifacts (`5.397605e-79` in `poverty_income_ratio` and diastolic blood pressure readings), verified zero physiological contradictions, and arrived at 5,177 clean records and 4,752 feature-engineered adult records with verified kidney biomarkers.
-* **CKD Prevalence & Class Imbalance:** Identified 902 CKD cases out of 4,752 respondents (19.0% prevalence, roughly a 4.27:1 healthy-to-CKD ratio), making recall-focused screening and class weighting important so silent cases are not missed.
-* **KDIGO Staging Breakdown:** Classified filtration stages (`G1` through `G5` via 2021 CKD-EPI eGFR) and albuminuria stages (`A1` normal: 4,098; `A2` microalbuminuria: 539; `A3` macroalbuminuria: 115) into four KDIGO risk tiers (`Low Risk`: 3,850; `Moderately Increased Risk`: 628; `High Risk`: 172; `Very High Risk`: 102).
-* **Key Clinical & Risk Signals:** Showed that age, glycemic status / HbA1c, systolic blood pressure, and serum uric acid are strong correlates and tree-based predictors of CKD risk prior to ordering formal kidney staging labs.
-* **Missingness Profile:** Confirmed that while some fields have moderate missingness (such as `poverty_income_ratio` at 13.33% and initial blood pressure readings around 11.49%), pipeline-level median/mode imputation and averaged blood pressure readings (`clean_systolic_bp`, `clean_diastolic_bp`) preserve usable clinical records without dropping entire features.
+- **ETL Speed & Automation:** Built and ran an ETL pipeline that extracted, transformed, and loaded the data in **19 seconds**, eliminating manual bottlenecks and saving time for downstream power analysis and modeling.
 
 ---
 
-## 🛠️ Data Preparation & Feature Engineering
+## 🧹 Data Cleaning
 
-In `ckd_dashboard.py`, the application loads `nhanes_2017_2018_ckd_dashboard.xlsx` (cached with `@st.cache_data`) and derives clinical groupings and stage labels used across the dashboard:
-
-* **CKD Stage Grouping (`ckd_stage_group` & `ckd_stage_label`):** Maps `kdigo_g_stage` (`G1`–`G5`)—or falls back to `egfr_2021` cutoffs—into `CKD Stage 1` through `CKD Stage 5`, labeling non-CKD respondents as `Normal (No Damage)`.
-* **Vital & Lab Categories:** Creates `bp_category` (`Elevated BP (≥130/80)` vs. `Normal BP (<130/80)`), `hba1c_category` (`Normal (<5.7%)`, `Prediabetes (5.7–6.4%)`, `Diabetes (≥6.5%)`), and sex-specific `uric_acid_category` (`> 7.0 mg/dL` for males, `> 6.0 mg/dL` for females).
-* **Demographic & Awareness Groups:** Groups `age_years` into `18–39 yrs`, `40–59 yrs`, and `60+ yrs`, and categorizes respondents into `No CKD (Healthy Controls)`, `Undiagnosed CKD (Silent)`, and `Diagnosed CKD (Aware)` when `told_failing_kidneys` is present.
+- **Cohort Size & Sanitization:** Started with **5,265** merged NHANES records across **32** columns, removed **88** rows affected by legacy SAS numeric underflow artifacts (`5.397605e-79` in `poverty_income_ratio` and diastolic blood pressure readings), verified zero physiological contradictions, and landed on **5,177** clean records and **4,752** feature-engineered adult records with verified kidney biomarkers.
+- **Missingness Handling:** Tracked moderate missingness in fields like `poverty_income_ratio` (**13.33%**) and initial blood pressure readings (**~11.49%**), using median/mode imputation and averaged blood pressure readings so usable clinical records aren't thrown away.
 
 ---
 
-## 🔍 Exploratory Data Analysis & Correlation Heatmap
+## 🔍 Exploratory Data Analysis
 
-Exploratory data analysis examines how CKD prevalence and stage distributions vary across demographics, healthcare utilization, binary clinical risk factors (`taking_bp_meds`, `diagnosed_hypertension`, `has_cvd_history`, `told_had_diabetes`, `had_kidney_stones`), and continuous markers (`age_years`, `clean_systolic_bp`, `glycohemoglobin_hba1c_pct`, `serum_uric_acid_mg_dl`).
+- **Correlation Heatmap Findings:** Mapped relationships across numeric clinical variables, vital signs, lab markers, and kidney indicators in a correlation heatmap, showing how age, blood pressure, HbA1c, and serum uric acid cluster together and relate to filtration and kidney damage indicators.
+- **Silent vs. Aware & Healthy Comparisons:** Comparing `Undiagnosed CKD (Silent)`, `Diagnosed CKD (Aware)`, and `No CKD (Healthy Controls)` shows that silent cases already exhibit elevated systolic blood pressure, HbA1c, and serum uric acid levels compared to healthy controls.
+- **Risk Factor & Utilization Patterns:** Across demographics, healthcare utilization, and binary risk factors (`taking_bp_meds`, `diagnosed_hypertension`, `has_cvd_history`, `told_had_diabetes`, `had_kidney_stones`), higher-risk clinical profiles and older age brackets show noticeably higher CKD burden.
 
-### 🔥 Correlation Heatmap
+<img width="1066" height="915" alt="image" src="https://github.com/user-attachments/assets/7db6f705-63e5-4a2a-bfe6-4f50be2d0bb7" />
 
-A correlation heatmap across numeric clinical variables, vital signs, lab markers, and kidney risk indicators helps summarize linear and rank relationships in one view:
-
-* Captures how blood pressure, glycemic load (HbA1c), serum uric acid, and age relate to one another and to kidney function/stage indicators.
-* Highlights why undiagnosed individuals often already present with elevated blood pressure, HbA1c, or uric acid during routine visits even before kidney disease is formally recognized.
-* Pairs naturally with group comparisons so continuous correlations are interpreted alongside clinical thresholds and stage breakdowns.
+*Correlation Heatmap*
 
 ---
 
-## 🖥️ Interactive Dashboard 
+## 🛠️ Feature Engineering
 
-### Clinical Explorer Views (`ckd_dashboard.py`)
+- **KDIGO & Stage Groupings:** Derived `ckd_stage_group` and `ckd_stage_label` (`CKD Stage 1` through `CKD Stage 5` vs. `Normal (No Damage)`) from KDIGO stages (`G1`–`G5` via 2021 CKD-EPI eGFR) and albuminuria tiers (`A1` normal: **4,098**; `A2` microalbuminuria: **539**; `A3` macroalbuminuria: **115**), rolling up into four KDIGO risk tiers (`Low Risk`: **3,850**; `Moderately Increased Risk`: **628**; `High Risk`: **172**; `Very High Risk`: **102**).
+- **Clinical & Demographic Buckets:** Engineered `bp_category` (`Elevated BP (≥130/80)` vs. `Normal BP (<130/80)`), `hba1c_category` (`Normal (<5.7%)`, `Prediabetes (5.7–6.4%)`, `Diabetes (≥6.5%)`), sex-specific `uric_acid_category` (`> 7.0 mg/dL` for males, `> 6.0 mg/dL` for females), and `age_group` (`18–39 yrs`, `40–59 yrs`, `60+ yrs`).
+- **Awareness & Blood Pressure Features:** Created `awareness_group` (`No CKD (Healthy Controls)`, `Undiagnosed CKD (Silent)`, `Diagnosed CKD (Aware)`) and clean averaged blood pressure features (`clean_systolic_bp`, `clean_diastolic_bp`) for consistent dashboard and modeling use.
 
-<img width="1920" height="1080" alt="ckd_slide_ckd_stage_2" src="https://github.com/user-attachments/assets/c8b4ed43-94c7-4e44-b80f-8ddc4b9441d9" />
-<img width="1920" height="1080" alt="ckd_slide_ckd_stage_1" src="https://github.com/user-attachments/assets/919f73fb-0a7a-4882-9b53-851faad1431a" />
+---
 
-* **Stage & Baseline Selector:** Switch between `Normal (No Damage)`, `All CKD Stages`, and `CKD Stage 1` through `CKD Stage 5`.
-* **Dynamic KPI Cards:** Shows healthy respondent counts and normal baseline shares (`BP`, `HbA1c`, `Uric Acid`) in the healthy view, or stage/CKD respondent counts and `% Undiagnosed` (`told_failing_kidneys == "No"`) in CKD views.
-* **Three-Column Layout:** Displays left/right interactive Plotly bar charts for *Demographics & Lifestyle*, *Healthcare Utilization*, *Clinical Risk Factors* (`Yes` vs. `No`), and *Vital & Lab Results*, paired with a center anatomical kidney image (`ckd_img/`), pathology note, and a one-click `.png` slide export (`build_prevalence_sheet_png`).
-* **Silent Risk Profile Section:** Compares `Undiagnosed CKD (Silent)`, `Diagnosed CKD (Aware)`, and `No CKD (Healthy Controls)` using a marker selector boxplot (`age_years`, `clean_systolic_bp`, `glycohemoglobin_hba1c_pct`, `serum_uric_acid_mg_dl`) alongside a donut chart and summary table of CKD awareness shares.
+## 📊 Statistical Analysis Insights
 
-### Triage & Risk Thresholding
+- **Cardiometabolic & Age Risk Drives CKD:** Age, blood pressure, and blood sugar/glycemic status stand out strongly in statistical comparisons and regression for CKD status, while healthcare visits remain common even among undiagnosed individuals.
+- **Awareness Stays Low Until Later Stages:** Many adults with confirmed CKD are unaware of their condition—especially in earlier stages—showing that clinical recognition often happens late despite routine care contact.
 
-* Supports single-patient and batch EMR screening workflows (such as batch uploads of up to 200 patient rows) to flag high-risk individuals for confirmatory eGFR and uACR testing.
-* Allows adjusting the probability threshold to balance sensitivity and follow-up workload—for example, `gb_ckd_weighted` achieves `0.9834` recall at threshold `0.123` (with `0.2011` precision), catching nearly all CKD cases at a lower cutoff while higher cutoffs reduce false-positive referrals.
+---
+
+## 📈 datavisualization
+
+<img width="1920" height="1080" alt="ckd_slide_ckd_stage_1" src="https://github.com/user-attachments/assets/55c3afc9-b72c-4f33-bcc0-a79d0936bce5" />
+
+
+- **Early-Stage Unawareness:** About **98.9%** of Stage 1 CKD patients and around **89.4%** of Stage 2 CKD patients did not know they had kidney disease. At stage 3 it dropped but was still high.
+- **Age & Overall CKD Burden:** Overall CKD respondents skew heavily toward older adults, with prevalence rising sharply in older age groups compared to younger adults.
+- **Elevated Cardiometabolic Markers in Silent CKD:** Undiagnosed CKD respondents already show elevated systolic blood pressure, HbA1c, and serum uric acid compared to healthy controls.
+
+This is the link of the dashboard app for deeper exploration:
+
+[CKD Dashboard](https://ckd-dashboard133.streamlit.app/)
+
+---
+
+## 🤖 Data Modeling
+
+- **Feature Selection & Removing CKD Markers:** Selected accessible clinical, demographic, vital, and routine lab/risk features rather than direct kidney disease markers (such as eGFR, uACR, or KDIGO stage definitions) because including direct CKD-defining markers would just reflect circular correlation/definition rather than genuine early risk prediction before formal kidney staging tests are ordered.
+- **Target & Screening Focus:** Built models solely to predict Chronic Kidney Disease (CKD) from patient vitals, routine labs, and clinical risk factors so clinics can screen routine or batch EMR records (such as up to 200 patient rows) for confirmatory eGFR and uACR testing.
+- **Class Weighting & Threshold Tuning:** Addressed the **4.27:1** healthy-to-CKD imbalance using class-weighted training and adjustable probability cutoffs. For instance `gb_ckd_weighted` reaching **0.9834 recall** at threshold **0.123** (with **0.2011 precision**) makes it possible for silent cases to be caught. While follow-up volume can be tuned to clinic capacity.
+- **Tree-Based Feature Importance:** Tree-based models align with exploratory findings by ranking age, HbA1c, systolic blood pressure, and serum uric acid among top predictors for early screening.
+-  **Model Limitations:** High-recall screening cutoffs lower precision and increase false positives, meaning extra confirmatory lab work or follow-up calls if thresholds are set too low.
+
+The link to the Silent CKD screener is below:
+
+[Silent CKD Screener](https://silent-ckd-screener.streamlit.app/)
 
 ---
 
 ## 📁 Project Structure
-
-```text
-.
-├── ckd_dashboard.py                    # Interactive Streamlit clinical explorer & PNG slide exporter
-├── nhanes_2017_2018_ckd_dashboard.xlsx # Processed NHANES dataset used by the dashboard
-├── ckd_img/                            # Stage-specific kidney anatomy images (Normal, Stages 1-5)
-├── README.md                           # Project documentation
-└── ...                                 # Data prep, feature engineering, modeling notebooks & scripts
-
-## Project Structure
 
 ```text
 .
@@ -106,8 +108,18 @@ A correlation heatmap across numeric clinical variables, vital signs, lab marker
    ```bash
    streamlit run silent_ckd_screener.py
    ```
+## Using the CKD Screener App
 
-## Batch Triage Workflow
+[Silent CKD Screener](https://silent-ckd-screener.streamlit.app/)
+
+### Single-Patient Screening Workflow
+
+1. Open the **Single-Patient Screening** tab and enter the patient's vitals, routine lab values, demographics, and clinical risk factors.
+2. Adjust **Watchlist Threshold** and **High Priority Threshold** in the sidebar if your clinic requires custom screening cutoffs.
+3. Review the predicted CKD risk probability and assigned tier (**High Priority**, **Watchlist**, or **Routine**), along with the top contributing risk factors.
+4. Use the screening tier to guide next steps. Like ordering confirmatory kidney tests (such as eGFR and uACR) for flagged patients or continuing routine follow-up.
+
+### Batch Triage Workflow
 
 1. Open the **Batch EMR Triage** tab and upload a `.csv`, `.xlsx`, or `.xls` cohort file.
 2. Adjust **Watchlist Threshold** and **High Priority Threshold** in the sidebar if your screening workflow requires custom cutoffs.
@@ -115,8 +127,10 @@ A correlation heatmap across numeric clinical variables, vital signs, lab marker
 4. Select one or more tiers in the multi-select filter to inspect matching records in the table.
 5. Download Excel workbooks (`.xlsx`) for your current filtered selection or individually for **High Priority**, **Watchlist**, and **Routine**.
 
-## Planned Next Steps
+🚀 Future Plans
+- **SHAP Explainability:** Add SHAP explanations so clinicians can see which clinical features drove each patient's or subgroup's risk prediction.
 
-1. **One-Page Power BI Overview:** Create a focused single-page report summarizing total CKD respondents broken down by **aware vs. unaware** status, paired with key **CKD prevalence** visualizations.
-2. **2021–2023 Cohort & Model Evaluation:** Collect and prepare the 2021–2023 dataset, run end-to-end model evaluation, and verify screening performance and thresholds across the updated cohort.
-3. **Full README Documentation Update:** Expand and edit this `README.md` later on to document the full end-to-end project structure. This covers everything from data collection to model evaluation.
+- **2021–2023 Cohort Evaluation:** Evaluate the model on a 20% holdout split from the NHANES 2021–2023 cycle to test generalization on newer data.
+
+- **RAG Knowledge Store:** The remaining 80% of the 2021–2023 patient group is saved in a central store along with new data that comes in later. This store is connected to a Retrieval-Augmented Generation (RAG) setup inside the app. When needed, the app pulls helpful reference examples from this setup to support its responses. Over time, patient patterns can shift and change how well the model works. Because of this, the prediction model would be checked and tuned again from time to time so it stays accurate.
+
