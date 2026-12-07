@@ -1,4 +1,4 @@
-🩺 Silent Chronic Kidney Disease (CKD) Clinical Explorer
+# 🩺 Silent Chronic Kidney Disease Screener
 
 <img width="1920" height="1080" alt="ckd_slide_ckd_stage_2" src="https://github.com/user-attachments/assets/c3cdeb1d-39e6-4f4c-bee5-94413e26d1ef" />
 
