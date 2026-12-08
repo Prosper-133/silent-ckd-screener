@@ -69,8 +69,8 @@ This is the link of the dashboard app for deeper exploration:
 
    ### Model Experimentation
 
-| Experiment | Base_Model | CV_PR_AUC | Test_ROC_AUC | Test_PR_AUC | Threshold | Test_Recall | Test_Precision | Test_F1 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| # | Experiment | Base_Model | CV_PR_AUC | Test_ROC_AUC | Test_PR_AUC | Threshold | Test_Recall | Test_Precision | Test_F1 |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 0 | gb_ckd_weighted | Gradient Boosting | 0.5302 | 0.7827 | 0.5472 | 0.123 | 0.9834 | 0.2011 | 0.3340 |
 | 1 | xgb_ckd_weighted | XGBoost | 0.5342 | 0.7835 | 0.5317 | 0.427 | 0.7845 | 0.3447 | 0.4789 |
 | 2 | lgbm_ckd_weighted | LightGBM | 0.5398 | 0.7878 | 0.5309 | 0.392 | 0.7845 | 0.3438 | 0.4781 |
