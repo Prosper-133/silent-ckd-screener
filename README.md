@@ -90,7 +90,7 @@ This is the link of the dashboard app for deeper exploration:
 
 <img width="1289" height="490" alt="image" src="https://github.com/user-attachments/assets/b2cb8469-1d7a-450e-80e2-6f5ec1f63287" />
 
--- **Model parity in ranking:** All five models extract nearly identical underlying clinical signal (ROC-AUC 0.783–0.788), so there is no hidden performance penalty in choosing gb_ckd_weighted.
+- **Model parity in ranking:** All five models extract nearly identical underlying clinical signal (ROC-AUC 0.783–0.788), so there is no hidden performance penalty in choosing gb_ckd_weighted.
 
 -  **Model Limitations:** High-recall screening cutoffs lower precision and increase false positives. This means extra confirmatory lab work or follow-up calls if thresholds are set too low.
 
