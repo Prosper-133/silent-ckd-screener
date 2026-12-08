@@ -156,5 +156,5 @@ The link to the Silent CKD screener is below:
 
 - **2021–2023 Cohort Evaluation:** Evaluate the model on a 20% holdout split from the NHANES 2021–2023 cycle to test generalization on newer data.
 
-- **RAG Knowledge Store:** The remaining 80% of the 2021–2023 patient group is saved in a central store along with new data that comes in later. This store is connected to a Retrieval-Augmented Generation (RAG) setup inside the app. When needed, the app pulls helpful reference examples from this setup to support its responses. Over time, patient patterns can shift and change how well the model works. Because of this, the prediction model would be checked and tuned again from time to time so it stays accurate.
+- **Ward-Based CKD Risk Screening and RAG-Powered Clinician Note Generation:** The remaining 80% of NHANES 2021-2023 cycle will be divided into simulated hospital wards of 20 to 50 patients with synthetic names. You can request batch screening for a specific ward or list of patient names to predict Chronic Kidney Disease risk from their clinical records. Using retrieval-augmented generation, the system will pull relevant clinical guidelines to draft tailored clinician notes requesting confirmatory tests for flagged patients. Finally, these draft notes will be routed to each patient's electronic medical record for ward clinician review.
 
