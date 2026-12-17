@@ -134,7 +134,7 @@ The link to the Silent CKD screener is below:
    ```
 ## Using the CKD Screener App
 
-[Silent CKD Screener](https://silent-ckd-screener.streamlit.app/)
+[Silent CKD Screener](https://silent-ckd-screener.streamlit.app/) 
 
 ### Single-Patient Screening Workflow
 
@@ -150,6 +150,9 @@ The link to the Silent CKD screener is below:
 3. Check the KPI summary metrics for **Total Patients**, **High Priority**, **Watchlist**, and **Routine**.
 4. Select one or more tiers in the multi-select filter to inspect matching records in the table.
 5. Download Excel workbooks (`.xlsx`) for your current filtered selection or individually for **High Priority**, **Watchlist**, and **Routine**.
+   
+   #### Testing the Model: 
+   You can test the model for the batch triage workflow using the [simulated EMR excel workbook](https://github.com/Prosper-133/silent-ckd-screener/blob/main/simulated_200_patient_emr.xlsx).
 
 ## 🚀 Future Plans
 - **SHAP Explainability:** Add SHAP explanations so clinicians can see which clinical features drove each patient's or subgroup's risk prediction.
